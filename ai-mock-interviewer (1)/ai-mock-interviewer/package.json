@@ -1,0 +1,20 @@
+{
+  "name": "ai-mock-interviewer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI mock interview platform: RAG over a question bank (pgvector), LLM-generated role-specific questions, rubric-based answer scoring and streamed feedback.",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "db:init": "bun apps/api/src/db/init.ts",
+    "db:push": "bunx --bun drizzle-kit push --config apps/api/drizzle.config.ts",
+    "seed": "bun apps/api/scripts/seed.ts",
+    "dev:api": "bun --watch apps/api/src/index.ts",
+    "dev:web": "bun run --cwd apps/web dev",
+    "test": "bun test",
+    "typecheck": "tsc -p apps/api && tsc -p apps/web",
+    "eval": "bun eval/agreement.ts",
+    "bench": "bun bench/measure.ts"
+  }
+}

@@ -1,0 +1,392 @@
+[
+  {
+    "slug": "backend-api-idempotency",
+    "role": "backend",
+    "topic": "API idempotency",
+    "difficulty": "medium",
+    "prompt": "How would you make a payment-creation REST endpoint safe to retry without charging a customer twice?",
+    "keyPoints": [
+      "Client-supplied idempotency key stored with the result",
+      "Unique constraint or atomic check to handle concurrent duplicates",
+      "Return the original response for a repeated key",
+      "Key expiry and scoping per user/endpoint"
+    ]
+  },
+  {
+    "slug": "backend-database-indexing",
+    "role": "backend",
+    "topic": "Database indexing",
+    "difficulty": "medium",
+    "prompt": "A query filtering by user_id and ordering by created_at has become slow on a table with 50 million rows. How do you diagnose and fix it?",
+    "keyPoints": [
+      "Use EXPLAIN/ANALYZE to read the query plan",
+      "Composite index matching filter then sort order",
+      "Trade-offs: write cost and storage of extra indexes",
+      "Avoid functions on indexed columns and consider covering indexes"
+    ]
+  },
+  {
+    "slug": "backend-caching-strategies",
+    "role": "backend",
+    "topic": "Caching strategies",
+    "difficulty": "medium",
+    "prompt": "Explain cache-aside versus write-through caching and how you would handle invalidation for frequently updated data.",
+    "keyPoints": [
+      "Cache-aside: read path populates on miss",
+      "Write-through: writes update cache and store together",
+      "TTLs and explicit invalidation on writes",
+      "Stampede/thundering-herd protection and consistency trade-offs"
+    ]
+  },
+  {
+    "slug": "backend-message-queues",
+    "role": "backend",
+    "topic": "Message queues",
+    "difficulty": "hard",
+    "prompt": "Your consumers receive messages at-least-once. How do you design processing so duplicates and failures do not corrupt data?",
+    "keyPoints": [
+      "Idempotent consumers or deduplication by message id",
+      "Acknowledge only after successful processing",
+      "Retries with backoff and a dead-letter queue",
+      "Ordering guarantees and partition keys"
+    ]
+  },
+  {
+    "slug": "backend-rate-limiting",
+    "role": "backend",
+    "topic": "Rate limiting",
+    "difficulty": "medium",
+    "prompt": "Design a rate limiter for a public API that must work across several server instances.",
+    "keyPoints": [
+      "Algorithm choice: token bucket or sliding window",
+      "Shared state in a fast store such as Redis",
+      "Atomic updates to avoid race conditions",
+      "Clear 429 responses with Retry-After and per-key limits"
+    ]
+  },
+  {
+    "slug": "backend-transactions-and-isolation",
+    "role": "backend",
+    "topic": "Transactions and isolation",
+    "difficulty": "hard",
+    "prompt": "What problems do database isolation levels solve, and how would you prevent lost updates in a banking transfer?",
+    "keyPoints": [
+      "Dirty reads, non-repeatable reads and phantoms",
+      "Isolation levels and their cost",
+      "Row locking (SELECT FOR UPDATE) or optimistic versioning",
+      "Keep transactions short and handle deadlock retries"
+    ]
+  },
+  {
+    "slug": "frontend-critical-rendering-path",
+    "role": "frontend",
+    "topic": "Critical rendering path",
+    "difficulty": "medium",
+    "prompt": "What happens between receiving HTML and the first paint, and how would you speed it up?",
+    "keyPoints": [
+      "Parsing HTML/CSS into DOM and CSSOM then render tree",
+      "Render-blocking CSS and synchronous scripts",
+      "Defer/async scripts, preload critical assets, inline critical CSS",
+      "Measure with Lighthouse and Core Web Vitals"
+    ]
+  },
+  {
+    "slug": "frontend-state-management",
+    "role": "frontend",
+    "topic": "State management",
+    "difficulty": "medium",
+    "prompt": "How do you decide between local component state, shared client state and server state in a large frontend app?",
+    "keyPoints": [
+      "Keep state as local as possible",
+      "Lift or share only when multiple components need it",
+      "Treat server data with a cache/query layer rather than global stores",
+      "Avoid duplicated sources of truth and derive values"
+    ]
+  },
+  {
+    "slug": "frontend-css-layout-and-specificity",
+    "role": "frontend",
+    "topic": "CSS layout and specificity",
+    "difficulty": "easy",
+    "prompt": "Explain how CSS specificity is resolved and when you would use flexbox versus grid.",
+    "keyPoints": [
+      "Specificity order: inline, id, class/attribute, element",
+      "Cascade order and !important caveats",
+      "Flexbox for one-dimensional layout",
+      "Grid for two-dimensional layout"
+    ]
+  },
+  {
+    "slug": "frontend-web-performance",
+    "role": "frontend",
+    "topic": "Web performance",
+    "difficulty": "hard",
+    "prompt": "A page has a poor Largest Contentful Paint score. Walk through how you would investigate and improve it.",
+    "keyPoints": [
+      "Identify the LCP element and what delays it",
+      "Optimize server response time and use a CDN",
+      "Compress and properly size images, preload the hero resource",
+      "Reduce render-blocking JavaScript and CSS"
+    ]
+  },
+  {
+    "slug": "frontend-accessibility",
+    "role": "frontend",
+    "topic": "Accessibility",
+    "difficulty": "medium",
+    "prompt": "How do you make a custom dropdown menu accessible to keyboard and screen-reader users?",
+    "keyPoints": [
+      "Use semantic elements or correct ARIA roles and states",
+      "Full keyboard support: focus, arrows, Escape, Enter",
+      "Manage focus when opening and closing",
+      "Sufficient contrast and visible focus indicators"
+    ]
+  },
+  {
+    "slug": "frontend-xss-and-csrf",
+    "role": "frontend",
+    "topic": "XSS and CSRF",
+    "difficulty": "hard",
+    "prompt": "Describe cross-site scripting and cross-site request forgery and the defences a frontend and backend should apply.",
+    "keyPoints": [
+      "XSS: untrusted input executed as script; escape output and use CSP",
+      "Avoid dangerouslySetInnerHTML/innerHTML with user data",
+      "CSRF: forged authenticated requests; SameSite cookies and CSRF tokens",
+      "Prefer HttpOnly cookies and validate Origin"
+    ]
+  },
+  {
+    "slug": "fullstack-jwt-versus-sessions",
+    "role": "fullstack",
+    "topic": "JWT versus sessions",
+    "difficulty": "medium",
+    "prompt": "Compare JWT-based and server-session authentication. When would you choose each?",
+    "keyPoints": [
+      "Sessions: server state, easy revocation",
+      "JWT: stateless, harder to revoke, expiry and rotation needed",
+      "Storage choice and XSS/CSRF implications",
+      "Scaling and microservice considerations"
+    ]
+  },
+  {
+    "slug": "fullstack-pagination-design",
+    "role": "fullstack",
+    "topic": "Pagination design",
+    "difficulty": "easy",
+    "prompt": "How would you design pagination for a feed that is constantly receiving new items?",
+    "keyPoints": [
+      "Offset pagination drawbacks with changing data",
+      "Cursor/keyset pagination for stable results",
+      "Stable sort key and index support",
+      "Return next cursor and limit page size"
+    ]
+  },
+  {
+    "slug": "fullstack-ssr-versus-csr",
+    "role": "fullstack",
+    "topic": "SSR versus CSR",
+    "difficulty": "medium",
+    "prompt": "When would you choose server-side rendering over client-side rendering, and what are the trade-offs?",
+    "keyPoints": [
+      "SSR improves first paint and SEO",
+      "CSR suits highly interactive apps behind login",
+      "Hydration cost and server load",
+      "Hybrid/streaming approaches and caching"
+    ]
+  },
+  {
+    "slug": "fullstack-real-time-updates",
+    "role": "fullstack",
+    "topic": "Real-time updates",
+    "difficulty": "medium",
+    "prompt": "Compare polling, Server-Sent Events and WebSockets for delivering live updates to a browser.",
+    "keyPoints": [
+      "Polling: simple but wasteful and delayed",
+      "SSE: one-way server push over HTTP, auto-reconnect",
+      "WebSocket: full duplex, more infrastructure",
+      "Choose by direction, scale and proxy compatibility"
+    ]
+  },
+  {
+    "slug": "fullstack-file-uploads",
+    "role": "fullstack",
+    "topic": "File uploads",
+    "difficulty": "medium",
+    "prompt": "Design secure upload of large user files to your application.",
+    "keyPoints": [
+      "Direct-to-object-storage using pre-signed URLs",
+      "Validate type and size, scan for malware",
+      "Chunked/resumable uploads",
+      "Authorization and storing metadata separately"
+    ]
+  },
+  {
+    "slug": "fullstack-ci-cd-for-a-monorepo",
+    "role": "fullstack",
+    "topic": "CI/CD for a monorepo",
+    "difficulty": "hard",
+    "prompt": "How would you set up CI/CD for a monorepo containing an API and a web app so builds stay fast?",
+    "keyPoints": [
+      "Run only affected packages' tests/builds",
+      "Dependency and build caching",
+      "Pipeline stages: lint, test, build, deploy",
+      "Environment promotion and rollback strategy"
+    ]
+  },
+  {
+    "slug": "data-ml-bias-variance-tradeoff",
+    "role": "data-ml",
+    "topic": "Bias-variance tradeoff",
+    "difficulty": "medium",
+    "prompt": "Explain the bias-variance tradeoff and how you would recognise and respond to each problem in practice.",
+    "keyPoints": [
+      "High bias means underfitting; high variance means overfitting",
+      "Diagnose with training versus validation error curves",
+      "Fix variance with regularization, more data or simpler models",
+      "Fix bias with richer features or more capacity"
+    ]
+  },
+  {
+    "slug": "data-ml-imbalanced-classification",
+    "role": "data-ml",
+    "topic": "Imbalanced classification",
+    "difficulty": "medium",
+    "prompt": "You are classifying fraud where only 0.5% of transactions are positive. How do you evaluate and train the model?",
+    "keyPoints": [
+      "Accuracy is misleading; use precision, recall, F1 or PR-AUC",
+      "Stratified splits",
+      "Resampling or class weights",
+      "Threshold tuning based on business cost"
+    ]
+  },
+  {
+    "slug": "data-ml-data-leakage",
+    "role": "data-ml",
+    "topic": "Data leakage",
+    "difficulty": "hard",
+    "prompt": "What is data leakage in a machine learning project, and how do you prevent it?",
+    "keyPoints": [
+      "Information from validation/test or future leaks into training",
+      "Fit preprocessing only on training data",
+      "Time-based splits for temporal data",
+      "Check suspiciously strong features"
+    ]
+  },
+  {
+    "slug": "data-ml-embeddings-and-similarity",
+    "role": "data-ml",
+    "topic": "Embeddings and similarity",
+    "difficulty": "medium",
+    "prompt": "How do text embeddings enable semantic search, and why is cosine similarity commonly used?",
+    "keyPoints": [
+      "Embeddings map text to vectors capturing meaning",
+      "Similar meaning gives nearby vectors",
+      "Cosine similarity compares direction independent of magnitude",
+      "Approximate nearest-neighbour indexes such as HNSW for scale"
+    ]
+  },
+  {
+    "slug": "data-ml-feature-engineering",
+    "role": "data-ml",
+    "topic": "Feature engineering",
+    "difficulty": "easy",
+    "prompt": "Give examples of feature engineering for tabular data and explain how you validate that a new feature helps.",
+    "keyPoints": [
+      "Encoding categorical variables and scaling numerics",
+      "Interaction, aggregate or time-based features",
+      "Handle missing values sensibly",
+      "Validate with cross-validation and ablation"
+    ]
+  },
+  {
+    "slug": "data-ml-regularization",
+    "role": "data-ml",
+    "topic": "Regularization",
+    "difficulty": "medium",
+    "prompt": "What is regularization, and how do L1 and L2 penalties differ?",
+    "keyPoints": [
+      "Adds a penalty to discourage complex models",
+      "L2 shrinks weights smoothly",
+      "L1 drives some weights to exactly zero (sparsity)",
+      "Choose strength via cross-validation"
+    ]
+  },
+  {
+    "slug": "devops-containers-versus-vms",
+    "role": "devops",
+    "topic": "Containers versus VMs",
+    "difficulty": "easy",
+    "prompt": "Explain the difference between containers and virtual machines and when you would pick each.",
+    "keyPoints": [
+      "VMs virtualize hardware with a full guest OS",
+      "Containers share the host kernel and isolate processes",
+      "Containers are lighter and faster to start",
+      "VMs give stronger isolation for untrusted workloads"
+    ]
+  },
+  {
+    "slug": "devops-ci-cd-pipeline-design",
+    "role": "devops",
+    "topic": "CI/CD pipeline design",
+    "difficulty": "medium",
+    "prompt": "Describe the stages of a good CI/CD pipeline and how you keep it fast and reliable.",
+    "keyPoints": [
+      "Lint, unit tests, build, integration tests, deploy",
+      "Caching and parallelization",
+      "Quality gates and artifact versioning",
+      "Automated rollback and environment promotion"
+    ]
+  },
+  {
+    "slug": "devops-observability",
+    "role": "devops",
+    "topic": "Observability",
+    "difficulty": "medium",
+    "prompt": "What are metrics, logs and traces, and how do you use them together to debug a slow request in production?",
+    "keyPoints": [
+      "Metrics show trends and alert; logs give detail; traces show request paths",
+      "Correlation ids across services",
+      "Percentiles (p95/p99) rather than averages",
+      "Dashboards and alerts tied to SLOs"
+    ]
+  },
+  {
+    "slug": "devops-deployment-strategies",
+    "role": "devops",
+    "topic": "Deployment strategies",
+    "difficulty": "hard",
+    "prompt": "Compare blue-green and canary deployments, including how you would roll back.",
+    "keyPoints": [
+      "Blue-green: two environments, instant traffic switch",
+      "Canary: gradual rollout to a small share of traffic",
+      "Monitor health metrics during rollout",
+      "Fast rollback and database migration compatibility"
+    ]
+  },
+  {
+    "slug": "devops-infrastructure-as-code",
+    "role": "devops",
+    "topic": "Infrastructure as code",
+    "difficulty": "medium",
+    "prompt": "Why use infrastructure as code, and how do you manage state and secrets safely?",
+    "keyPoints": [
+      "Reproducible, reviewable, version-controlled infrastructure",
+      "Remote state with locking",
+      "Never commit secrets; use a secrets manager",
+      "Drift detection and modular reuse"
+    ]
+  },
+  {
+    "slug": "devops-incident-response",
+    "role": "devops",
+    "topic": "Incident response",
+    "difficulty": "hard",
+    "prompt": "A production outage is in progress. Walk through how you would respond and what you do afterwards.",
+    "keyPoints": [
+      "Triage and communicate; assign an incident commander",
+      "Mitigate first (rollback/failover) before root cause",
+      "Gather evidence from metrics, logs and recent changes",
+      "Blameless postmortem with action items"
+    ]
+  }
+]

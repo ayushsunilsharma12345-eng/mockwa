@@ -1,0 +1,11 @@
+[
+  {
+    "_example": true,
+    "id": "EXAMPLE-1 (delete me)",
+    "question": "How would you make a payment-creation REST endpoint safe to retry?",
+    "keyPoints": ["Client-supplied idempotency key", "Atomic check for concurrent duplicates", "Return the original response for a repeated key", "Key expiry and scoping"],
+    "answer": "Have the client send an idempotency key and store it with the result; if the same key comes again return the saved response.",
+    "humanScore": 55,
+    "grader": "your-name"
+  }
+]
